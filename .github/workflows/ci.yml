@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Instalar entorno fijado
+        run: uv sync --locked
+      - name: Lint y formato
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Reproducir figuras y tablas
+        run: uv run python scripts/reproduce.py
+      - name: Comprobar reproducibilidad byte a byte
+        run: uv run pytest tests/test_reproducibility.py
+      - name: 227 comprobaciones matemáticas
+        run: |
+          tmp=$(mktemp -d)
+          cp mathematical_checks/verify_mathematics.py "$tmp/"
+          uv run python "$tmp/verify_mathematics.py"

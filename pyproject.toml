@@ -1,0 +1,90 @@
+[project]
+name = "ram-graph-energy"
+version = "1.0.0"
+description = "Código y datos agregados para reproducir las figuras y tablas del artículo sobre cotas de energía de grafos y presupuestos globales de norma nuclear en MLPs (protocolo RAM-2026-10-13-v1)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = [
+    "graph-energy",
+    "nuclear-norm",
+    "admm",
+    "neural-networks",
+    "reproducibility",
+]
+authors = [
+    { name = "Abel Alvarez", email = "aalvarezb@unal.edu.co" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+# torch se instala desde PyPI: en Linux x86-64 la rueda trae CUDA; en Windows y macOS
+# es solo CPU. La reproducción de figuras y tablas no necesita torch; el paquete
+# completo (entrenamiento y verificaciones E0/E1) sí.
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "torch>=2.7",
+    "torchvision>=0.22",
+]
+
+[project.optional-dependencies]
+oracle = ["cvxpy>=1.5"]
+# Observador de épocas y exportación .mdlus (ram_experiments.integrations.physicsnemo).
+physicsnemo = ["nvidia-physicsnemo>=2.2"]
+
+[project.scripts]
+ram-experiments = "ram_experiments.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "ram_experiments"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=3.7",
+    "cvxpy>=1.5",
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+notebooks = [
+    "ipykernel>=6.29",
+    "nbstripout>=0.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+extend-exclude = ["mathematical_checks", "results", "kaggle"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+# Plantillas LaTeX largas y símbolos matemáticos intencionales.
+"scripts/resultados_articulo.py" = ["E501", "RUF001", "RUF002", "RUF003"]
+"scripts/make_kaggle_notebooks.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ram_experiments"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: comprobaciones numéricas completas (E0/E1, varios minutos)",
+]
