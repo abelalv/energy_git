@@ -1164,8 +1164,18 @@ def make_figures(plt, ix, selection, paired, matched, matched_cells, fig_dir, ra
 
 
 def _save(fig, stem: Path) -> None:
-    fig.savefig(stem.with_suffix(".pdf"), bbox_inches="tight")
-    fig.savefig(stem.with_suffix(".png"), bbox_inches="tight", dpi=200)
+    # Sin fechas en el PDF: la regeneración no debe ensuciar el repositorio.
+    fig.savefig(
+        stem.with_suffix(".pdf"),
+        bbox_inches="tight",
+        metadata={"CreationDate": None, "ModDate": None},
+    )
+    fig.savefig(
+        stem.with_suffix(".png"),
+        bbox_inches="tight",
+        dpi=200,
+        metadata={"Software": None},
+    )
 
 
 if __name__ == "__main__":
