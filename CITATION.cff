@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Si usas este código, cita el artículo y este repositorio."
+title: "RAM Graph Energy: code and data to reproduce the figures and tables"
+abstract: >-
+  Código, configuraciones y métricas agregadas para reproducir las figuras y tablas de
+  Graph Energy Bounds and Global Nuclear-Norm Budgets in Fully Connected Neural Networks
+  (protocolo RAM-2026-10-13-v1).
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/abelalv/energia-2"
+keywords:
+  - graph energy
+  - nuclear norm
+  - ADMM
+  - neural networks
+  - reproducibility
+authors:
+  - family-names: "Ramírez Ovalle"
+    given-names: "Carlos"
+  - family-names: "Alvarez"
+    given-names: "Abel"
+  - family-names: "Castrillón Vásquez"
+    given-names: "Andrés J."
+preferred-citation:
+  type: article
+  title: "Graph Energy Bounds and Global Nuclear-Norm Budgets in Fully Connected Neural Networks"
+  authors:
+    - family-names: "Ramírez Ovalle"
+      given-names: "Carlos"
+    - family-names: "Alvarez"
+      given-names: "Abel"
+    - family-names: "Castrillón Vásquez"
+      given-names: "Andrés J."
+  journal: "Results in Applied Mathematics"
+  year: 2026
+  notes: "Working revision, 13 October 2026"
